@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AsiaformS — Order Dashboard</title>
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0D3C7A">
+<link rel="icon" href="assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AsiaformS">
+<meta name="msapplication-TileImage" content="assets/icons/mstile-150x150.png">
+<meta name="msapplication-TileColor" content="#0D3C7A">
+<meta name="msapplication-config" content="browserconfig.xml">
+<link rel="stylesheet" href="css/pwa-extra.css">
+</head>
+<body>
+
+  <div id="pwa-splash" class="pwa-splash">
+    <img src="assets/logo-white.png" alt="AsiaformS" class="pwa-splash__logo" />
+    <div class="pwa-splash__bar"><div class="pwa-splash__bar-fill"></div></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar__row">
+      <div class="brand">
+        <img src="assets/logo-white.png" alt="AsiaformS" class="brand__logo-img" />
+        <div class="brand__text">
+          <span class="brand__title">AsiaformS</span>
+          <span class="brand__sub">Digital Order Confirmation</span>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button id="pwa-install-btn" class="btn btn--sm btn--install">⬇ Install App</button>
+        <button class="icon-btn" data-toggle="dark-mode" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+    <div class="topbar__perforation"></div>
+  </header>
+
+  <main class="app-shell">
+
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__label">Total Orders</div>
+        <div class="stat-card__value" id="stat-total">…</div>
+      </div>
+      <div class="stat-card stat-card--pending">
+        <div class="stat-card__label">Pending</div>
+        <div class="stat-card__value" id="stat-pending">…</div>
+      </div>
+      <div class="stat-card stat-card--approved">
+        <div class="stat-card__label">Approved</div>
+        <div class="stat-card__value" id="stat-approved">…</div>
+      </div>
+      <div class="stat-card stat-card--rejected">
+        <div class="stat-card__label">Rejected</div>
+        <div class="stat-card__value" id="stat-rejected">…</div>
+      </div>
+    </div>
+
+    <div class="top-reps" id="top-reps-panel">
+      <div class="top-reps__title">🏆 Top 3 This Month — High Value Reps</div>
+      <div class="top-reps__list" id="top-reps-list">
+        <!-- populated by script.js -->
+      </div>
+    </div>
+
+    <div class="india-map-panel" id="india-map-panel">
+      <div class="india-map-panel__header">
+        <div class="india-map-panel__title">📍 Where Orders Are Approved From</div>
+        <div class="india-map-panel__count" id="india-map-count"></div>
+      </div>
+      <div class="india-map-panel__body">
+        <svg id="india-map-svg" viewBox="0 0 340 460" class="india-map-svg" xmlns="http://www.w3.org/2000/svg">
+          <path class="india-map__outline" d="M 17.3,201.8 L 2.3,204.8 L 11.5,224.1 L 23.1,246.3 L 46.1,235.9 L 55.3,259.7 L 55.3,273.0 L 57.6,290.8 L 66.8,326.5 L 74.9,350.2 L 78.4,365.0 L 89.9,388.8 L 92.2,409.5 L 103.7,433.3 L 110.1,436.6 L 117.6,424.4 L 130.2,403.6 L 136.0,381.4 L 140.6,362.8 L 138.3,326.5 L 141.8,304.2 L 176.3,293.8 L 194.8,274.5 L 206.3,262.6 L 217.8,237.4 L 231.7,235.9 L 240.9,230.0 L 240.9,192.9 L 252.4,170.6 L 273.2,167.7 L 293.9,192.9 L 311.2,163.2 L 337.7,138.0 L 322.7,126.1 L 288.1,129.1 L 270.8,143.9 L 247.8,158.8 L 231.7,155.8 L 207.5,142.5 L 172.9,121.7 L 149.8,108.3 L 139.5,105.4 L 126.8,96.5 L 121.0,74.2 L 126.8,51.9 L 115.3,44.5 L 101.4,37.1 L 80.7,40.1 L 72.6,44.5 L 66.8,51.9 L 69.2,69.7 L 74.9,89.0 L 68.0,112.8 L 33.4,141.0 L 25.4,175.1 L 17.3,195.9 Z" />
+          <g id="india-map-pins"></g>
+        </svg>
+        <div class="india-map-panel__empty" id="india-map-empty" style="display:none;">No approved orders with a captured location yet.</div>
+      </div>
+    </div>
+
+    <div class="team-banner-wrap">
+      <div class="team-banner__title">Our Team at Work</div>
+      <div class="team-banner">
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-checklist.jpg" alt="Production checklist" loading="lazy" />
+          <div class="team-banner__label">Production Checklist</div>
+        </div>
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-machine.jpg" alt="Machine setup" loading="lazy" />
+          <div class="team-banner__label">Machine Setup</div>
+        </div>
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-inspection.jpg" alt="Quality inspection" loading="lazy" />
+          <div class="team-banner__label">Quality Inspection</div>
+        </div>
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-barcode.jpg" alt="Labeling and barcode" loading="lazy" />
+          <div class="team-banner__label">Labeling</div>
+        </div>
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-packing.jpg" alt="Packing" loading="lazy" />
+          <div class="team-banner__label">Packing</div>
+        </div>
+        <div class="team-banner__card">
+          <img src="assets/mascots/mascot-forklift.jpg" alt="Dispatch and loading" loading="lazy" />
+          <div class="team-banner__label">Dispatch</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-between" style="margin-bottom:16px;">
+      <h2 style="font-size:16px;">Recent Orders</h2>
+      <a href="create-order.html?new=1" class="btn btn--primary btn--sm">＋ Create Order</a>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="Search by customer, mobile, GSTIN or order no." />
+      <select id="filter-status">
+        <option value="All">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <select id="filter-type">
+        <option value="All">All Order Types</option>
+        <option value="common">Cannon</option>
+        <option value="newCustomer">New Customer</option>
+        <option value="regularCustomer">Regular Customer</option>
+        <option value="newProduct">New Product</option>
+        <option value="oldDesignFSBS">Old Design FS / BS</option>
+        <option value="newDesignFSBS">New Design FS / BS</option>
+        <option value="oldDesignNewFilm">Old Design / New Film</option>
+      </select>
+      <label class="toolbar__date-label" for="filter-date-from">From
+        <input type="date" id="filter-date-from" />
+      </label>
+      <label class="toolbar__date-label" for="filter-date-to">To
+        <input type="date" id="filter-date-to" />
+      </label>
+      <button type="button" class="btn btn--ghost btn--sm" id="filter-date-clear">Clear Dates</button>
+    </div>
+
+    <div class="flex-between" style="margin-bottom:10px;">
+      <label class="checkbox" style="font-size:12.5px;">
+        <input type="checkbox" id="select-all-checkbox" /> Select All
+      </label>
+    </div>
+
+    <div class="bulk-actions-bar" id="bulk-actions-bar" style="display:none;">
+      <span id="bulk-selected-count">0 selected</span>
+      <div class="bulk-actions-bar__buttons">
+        <button type="button" class="btn btn--soft btn--sm" id="bulk-download-btn">⬇ Download PDFs</button>
+        <button type="button" class="btn btn--soft btn--sm" id="bulk-download-image-btn">⬇ Download Images</button>
+        <button type="button" class="btn btn--danger btn--sm" id="bulk-delete-btn">Delete Selected</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="bulk-clear-btn">Clear</button>
+      </div>
+    </div>
+
+    <div class="order-list" id="order-list">
+      <!-- populated by script.js -->
+    </div>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/image.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
